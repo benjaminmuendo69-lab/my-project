@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bursary Portal </title>
+    <link rel="stylesheet" href="style.css"> <!-- Link to CSS file -->
+    
+    <style>
+         body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, blue 0%);
+            min-height: 100vh;
+            color: black;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Top Navigation */
+       .btn {
+    padding: 8px 12px;
+    background-color: orange; /* Orange */
+    color: black;
+    text-decoration: none;
+    border-radius: 8px;
+    display: inline-block;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 3 3px 3px rgba(255, 165, 0, 0.4);
+}
+
+        .top-nav {
+            display: flex;
+            justify-content: flex-start;
+            gap: 20px;
+            margin-bottom: 40px;
+            background-attachment: fixed;
+            font-size:large;
+            font-weight: 700;
+        }
+       .btn:hover {
+    background-color:orange; /* Darker orange */
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px green(255, 165, 0, 0.6);
+}
+        
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, black);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Center Buttons */
+        .center-section {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+        
+       
+        
+        .main-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .main-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }  
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Top Navigation -->
+        <div class="top-nav">
+       <a href="login admin.html" class="btn"> Admin portal</a>
+       
+        </div>
+        
+        <!-- Header -->
+        <div class="header">
+            <h1 style="background-color:yellow;" > Bursary Application,Awarding And Management System</h1>
+            <p>Your gateway to educational funding opportunities</p>
+        </div>
+        
+        <!-- Center Main Buttons -->
+        <div class="center-section">
+        <a href="eligibity checker.html" class="btn"> Eligibility Checker</a>
+         <a href="application form.html" class="btn"> Application form</a>
+         <a href="documents.html" class="btn">upload documents</a>
+         <a href="bursary tracker.html" class="btn">Bursary Tracker</a>
+
+        </div>
+        
+        <!--bottom button-->
+        <div class="bottom-centred">
+         <a href="guideline.html" class="btn">guideline & help ?</a>
+         </div>

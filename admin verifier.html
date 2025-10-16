@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Applicant Verifier</title>
+     <link rel="stylesheet" href="style.css">
+    <style>
+       
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: yellow(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color:black;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: black;
+            font-size: 1.1em;
+        }
+
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-section {
+            margin-bottom: 30px;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: green;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px green gba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #219a52;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .applicant-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .applicant-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .applicant-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .applicant-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .status-badge {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: #f39c12;
+            color: white;
+        }
+
+        .status-verified {
+            background: #27ae60;
+            color: white;
+        }
+
+        .status-rejected {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .applicant-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .detail-group {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: #2c3e50;
+            font-size: 1em;
+        }
+
+        .verification-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #7f8c8d;
+        }
+
+        .no-results h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .verification-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+    
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1> Admin Applicant Verifier</h1>
+            <p>Search, review, and verify applicant information</p>
+        </div>
+
+        <div class="main-content">
+            <div class="search-section">
+                <div class="search-container">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Enter National ID to search..." maxlength="20">
+                    <button onclick="searchApplicant()" class="btn btn-primary">Search</button>
+                </div>
+                
+                <div class="view-toggle">
+                    <button onclick="showSearch()" class="btn btn-secondary" id="searchBtn"> Search Mode</button>
+                    
+                </div>
+            </div>
+
+           
+
+            <div id="resultsContainer">
+                <div class="no-results">
+                    <div style="font-size: 4em; margin-bottom: 20px; opacity: 0.3;"></div>
+                    <h3>Ready to search</h3>
+                    <p>Enter a National ID to search for an applicant </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample applicant data
+        const applicants = [
+            {
+                id: 1,
+                nationalId: "39539726",
+                name: "John Doe",
+                email: "john.doe@email.com",
+                phone: "+254701234567",
+                address: "123 Main St, Nairobi",
+                dateOfBirth: "1990-05-15",
+                gender: "Male",
+                occupation: "Software Engineer",
+                applicationDate: "2024-01-15",
+                status: "pending",
+                documents: ["ID Copy", "Passport Photo", "Certificate"],
+                notes: "Initial application submitted"
+            },
+            {
+                id: 2,
+                nationalId: "23456789012",
+                name: "Jane Smith",
+                email: "jane.smith@email.com",
+                phone: "+254702345678",
+                address: "456 Oak Ave, Nairobi",
+                dateOfBirth: "1985-08-22",
+                gender: "Female",
+                occupation: "Teacher",
+                applicationDate: "2024-01-10",
+                status: "verified",
+                documents: ["ID Copy", "Passport Photo", "Diploma"],
+                notes: "Verification completed successfully"
+            },
+            {
+                id: 3,
+                nationalId: "34567890123",
+                name: "Michael Johnson",
+                email: "michael.j@email.com",
+                phone: "+254703456789",
+                address: "789 Pine Rd, Nairobi",
+                dateOfBirth: "1992-03-10",
+                gender: "Male",
+                occupation: "Doctor",
+                applicationDate: "2024-01-20",
+                status: "rejected",
+                documents: ["ID Copy", "Passport Photo"],
+                notes: "Missing required medical license"
+            },
+            {
+                id: 4,
+                nationalId: "45678901234",
+                name: "Sarah Wilson",
+                email: "sarah.w@email.com",
+                phone: "+254704567890",
+                address: "321 Elm St, Nairobi",
+                dateOfBirth: "1988-12-03",
+                gender: "Female",
+                occupation: "Accountant",
+                applicationDate: "2024-01-25",
+                status: "pending",
+                documents: ["ID Copy", "Passport Photo", "CPA Certificate"],
+                notes: "Under review"
+            },
+            {
+                id: 5,
+                nationalId: "56789012345",
+                name: "David Brown",
+                email: "david.brown@email.com",
+                phone: "+254705678901",
+                address: "654 Maple Ave, Nairobi",
+                dateOfBirth: "1991-07-18",
+                gender: "Male",
+                occupation: "Engineer",
+                applicationDate: "2024-01-30",
+                status: "verified",
+                documents: ["ID Copy", "Passport Photo", "Engineering License"],
+                notes: "All documents verified"
+            }
+        ];
+
+        let currentView = 'search';
+
+        function searchApplicant() {
+            const searchId = document.getElementById('searchInput').value.trim();
+            const resultsContainer = document.getElementById('resultsContainer');
+            
+            if (!searchId) {
+                resultsContainer.innerHTML = `
+                    <div class="no-results">
+                        <div style="font-size: 4em; margin-bottom: 20px; opacity: 0.3;"></div>
+                        <h3>Please enter a National ID</h3>
+                        <p>Enter a valid National ID to search for an applicant</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Show loading
+            resultsContainer.innerHTML = '<div class="loading">Searching for applicant...</div>';
+
+            // Simulate API call delay
+            setTimeout(() => {
+                const applicant = applicants.find(app => app.nationalId === searchId);
+                
+                if (applicant) {
+                    displayApplicant(applicant);
+                } else {
+                    resultsContainer.innerHTML = `
+                        <div class="no-results">
+                            <div style="font-size: 4em; margin-bottom: 20px; opacity: 0.3;"></div>
+                            <h3>No applicant found</h3>
+                            <p>No applicant with National ID "${searchId}" was found in the system</p>
+                        </div>
+                    `;
+                }
+            }, 1000);
+        }
+
+        function displayApplicant(applicant) {
+            const statusClass = `status-${applicant.status}`;
+            const statusText = applicant.status.charAt(0).toUpperCase() + applicant.status.slice(1);
+            
+            document.getElementById('resultsContainer').innerHTML = `
+                <div class="applicant-card">
+                    <div class="applicant-header">
+                        <div class="applicant-name">${applicant.name}</div>
+                        <div class="status-badge ${statusClass}">${statusText}</div>
+                    </div>
+                    
+                    <div class="applicant-details">
+                        <div class="detail-group">
+                            <div class="detail-label">National ID</div>
+                            <div class="detail-value">${applicant.nationalId}</div>
+                        </div>
+                        <div class="detail-group">
+                            <div class="detail-label">Email</div>
+                            <div class="detail-value">${applicant.email}</div>
+                        </div>
+                        <div class="detail-group">
+                            <div class="detail-label">Phone</div>
+                            <div class="detail-value">${applicant.phone}</div>
+                        </div>
+                        <div class="detail-group">
+                            <div class="detail-label">Address</div>
+                            <div class="detail-value">${applicant.address}</div>
+                        </div>
+                        <div class="detail-group">
+                            <div class="detail-label">Date of Birth</div>
+                            <div class="detail-value">${applicant.dateOfBirth}</div>
+                        </div>
+                        <div class="detail-group">
+                            <div class="detail-label">Gender</div>
+                            <div class="detail-value">${applicant.gender}</div>
+                        </div>
+                        <div class="detail-group">
+                            <div class="detail-label">Occupation</div>
+                            <div class="detail-value">${applicant.occupation}</div>
+                        </div>
+                        <div class="detail-group">
+                            <div class="detail-label">Application Date</div>
+                            <div class="detail-value">${applicant.applicationDate}</div>
+                        </div>
+                        <div class="detail-group">
+                            <div class="detail-label">Documents</div>
+                            <div class="detail-value">${applicant.documents.join(', ')}</div>
+                        </div>
+                        <div class="detail-group">
+                            <div class="detail-label">Notes</div>
+                            <div class="detail-value">${applicant.notes}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="verification-actions">
+                        <button onclick="verifyApplicant(${applicant.id})" class="btn btn-success"> Verify Applicant</button>
+                        <button onclick="rejectApplicant(${applicant.id})" class="btn btn-danger"> Reject Applicant</button>
+                        <button onclick="viewDocuments(${applicant.id})" class="btn btn-secondary"> View Documents</button>
+                        <button onclick="addNote(${applicant.id})" class="btn btn-secondary"> Add Note</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showAllApplicants() {
+            currentView = 'all';
+            document.getElementById('searchBtn').className = 'btn btn-secondary';
+            document.getElementById('allBtn').className = 'btn btn-primary';
+            document.getElementById('statsBar').style.display = 'flex';
+            
+            updateStats();
+            displayAllApplicants();
+        }
+
+        function showSearch() {
+            currentView = 'search';
+            document.getElementById('searchBtn').className = 'btn btn-primary';
+            document.getElementById('allBtn').className = 'btn btn-secondary';
+            document.getElementById('statsBar').style.display = 'none';
+            
+            document.getElementById('resultsContainer').innerHTML = `
+                <div class="no-results">
+                    <div style="font-size: 4em; margin-bottom: 20px; opacity: 0.3;"></div>
+                    <h3>Ready to search</h3>
+                    <p>Enter a National ID to search for an applicant</p>
+                </div>
+            `;
+        }
+
+        function displayAllApplicants() {
+            const resultsContainer = document.getElementById('resultsContainer');
+            resultsContainer.innerHTML = '<div class="loading">Loading all applicants...</div>';
+
+            setTimeout(() => {
+                const applicantsHtml = applicants.map(applicant => {
+                    const statusClass = `status-${applicant.status}`;
+                    const statusText = applicant.status.charAt(0).toUpperCase() + applicant.status.slice(1);
+                    
+                    return `
+                        <div class="applicant-card">
+                            <div class="applicant-header">
+                                <div class="applicant-name">${applicant.name}</div>
+                                <div class="status-badge ${statusClass}">${statusText}</div>
+                            </div>
+                            
+                            <div class="applicant-details">
+                                <div class="detail-group">
+                                    <div class="detail-label">National ID</div>
+                                    <div class="detail-value">${applicant.nationalId}</div>
+                                </div>
+                                <div class="detail-group">
+                                    <div class="detail-label">Email</div>
+                                    <div class="detail-value">${applicant.email}</div>
+                                </div>
+                                <div class="detail-group">
+                                    <div class="detail-label">Phone</div>
+                                    <div class="detail-value">${applicant.phone}</div>
+                                </div>
+                                <div class="detail-group">
+                                    <div class="detail-label">Occupation</div>
+                                    <div class="detail-value">${applicant.occupation}</div>
+                                </div>
+                                <div class="detail-group">
+                                    <div class="detail-label">Application Date</div>
+                                    <div class="detail-value">${applicant.applicationDate}</div>
+                                </div>
+                                <div class="detail-group">
+                                    <div class="detail-label">Status</div>
+                                    <div class="detail-value">${statusText}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="verification-actions">
+                                ${applicant.status === 'pending' ? `
+                                    <button onclick="verifyApplicant(${applicant.id})" class="btn btn-success">✅ Verify</button>
+                                    <button onclick="rejectApplicant(${applicant.id})" class="btn btn-danger">❌ Reject</button>
+                                ` : ''}
+                                <button onclick="viewDetails(${applicant.id})" class="btn btn-secondary">👁️ View Details</button>
+                                <button onclick="addNote(${applicant.id})" class="btn btn-secondary"> Add Note</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                resultsContainer.innerHTML = applicantsHtml;
+            }, 800);
+        }
+
+        function updateStats() {
+            const total = applicants.length;
+            const pending = applicants.filter(app => app.status === 'pending').length;
+            const verified = applicants.filter(app => app.status === 'verified').length;
+            const rejected = applicants.filter(app => app.status === 'rejected').length;
+
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('verifiedCount').textContent = verified;
+            document.getElementById('rejectedCount').textContent = rejected;
+        }
+
+        function verifyApplicant(id) {
+            const confirmVerify = confirm('Are you sure you want to verify this applicant?');
+            if (confirmVerify) {
+                const applicant = applicants.find(app => app.id === id);
+                if (applicant) {
+                    applicant.status = 'verified';
+                    applicant.notes = 'Verified by admin on ' + new Date().toLocaleDateString();
+                    
+                    displayApplicant(applicant);
+                    showNotification('Applicant verified successfully!', 'success');
+                    
+                    // Clear search input for next search
+                    document.getElementById('searchInput').value = '';
+                }
+            }
+        }
+
+        function rejectApplicant(id) {
+            const reason = prompt('Please provide a reason for rejection:');
+            if (reason) {
+                const applicant = applicants.find(app => app.id === id);
+                if (applicant) {
+                    applicant.status = 'rejected';
+                    applicant.notes = 'Rejected: ' + reason + ' (on ' + new Date().toLocaleDateString() + ')';
+                    
+                    displayApplicant(applicant);
+                    showNotification('Applicant rejected successfully!', 'error');
+                    
+                    // Clear search input for next search
+                    document.getElementById('searchInput').value = '';
+                }
+            }
+        }
+
+        function viewDetails(id) {
+            const applicant = applicants.find(app => app.id === id);
+            if (applicant) {
+                displayApplicant(applicant);
+                currentView = 'search';
+                document.getElementById('searchBtn').className = 'btn btn-primary';
+                document.getElementById('allBtn').className = 'btn btn-secondary';
+                document.getElementById('statsBar').style.display = 'none';
+                document.getElementById('searchInput').value = applicant.nationalId;
+            }
+        }
+
+        function viewDocuments(id) {
+            const applicant = applicants.find(app => app.id === id);
+            if (applicant) {
+                alert('Documents for ' + applicant.name + ':\n\n' + applicant.documents.join('\n'));
+            }
+        }
+
+        function addNote(id) {
+            const note = prompt('Add a note for this applicant:');
+            if (note) {
+                const applicant = applicants.find(app => app.id === id);
+                if (applicant) {
+                    applicant.notes += '\n\nNote added on ' + new Date().toLocaleDateString() + ': ' + note;
+                    
+                    if (currentView === 'all') {
+                        showAllApplicants();
+                    } else {
+                        displayApplicant(applicant);
+                    }
+                    
+                    showNotification('Note added successfully!', 'info');
+                }
+            }
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                border-radius: 10px;
+                color: white;
+                font-weight: 600;
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            switch(type) {
+                case 'success':
+                    notification.style.background = '#27ae60';
+                    break;
+                case 'error':
+                    notification.style.background = '#e74c3c';
+                    break;
+                case 'info':
+                    notification.style.background = '#3498db';
+                    break;
+            }
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Add CSS animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Enter key support for search
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchApplicant();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Allocates - Payment Allocation</title>
+    <link rel="stylesheet" href="style.css"> <!-- Link to CSS file -->
+   
+    <style>
+    .controls {
+        padding: 30px;
+        background: #F8F9FA;
+        border-bottom: 1px solid #E1E5E9;
+    }
+
+    .search-section {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .search-input {
+        flex: 1;
+        min-width: 250px;
+        padding: 12px 20px;
+        border: 2px solid #CED4DA;
+        border-radius: 25px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: #004AAD;
+        box-shadow: 0 0 0 3px rgba(0, 74, 173, 0.1);
+    }
+
+    .search-btn {
+        background: #004AAD;
+        color: #FFFFFF;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 74, 173, 0.3);
+    }
+
+    .search-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 74, 173, 0.4);
+    }
+
+    .clear-btn {
+        background: #6C757D;
+        color: #FFFFFF;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: all 0.3s ease;
+    }
+
+    .clear-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .table-container {
+        padding: 30px;
+        overflow-x: auto;
+    }
+
+    .applicants-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #FFFFFF;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .applicants-table th {
+        background: #004AAD;
+        color: #FFFFFF;
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .applicants-table td {
+        padding: 15px;
+        border-bottom: 1px solid #E1E5E9;
+        vertical-align: middle;
+    }
+
+    .applicants-table tr:hover {
+        background: #F8F9FA;
+        transform: scale(1.01);
+        transition: all 0.3s ease;
+    }
+
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .status-verified {
+        background: #D4EDDA;
+        color: #155724;
+    }
+
+    .status-allocated {
+        background: #D1ECF1;
+        color: #0C5460;
+    }
+
+    .amount-input,
+    .cheque-input {
+        width: 120px;
+        padding: 8px;
+        border: 1px solid #CED4DA;
+        border-radius: 5px;
+        text-align: center;
+    }
+
+    .allocate-btn {
+        background: #28A745;
+        color: #FFFFFF;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 12px;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 10px rgba(40, 167, 69, 0.3);
+    }
+
+    .allocate-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+    }
+
+    .allocate-btn:disabled {
+        background: #6C757D;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+
+    .no-results {
+        text-align: center;
+        padding: 60px;
+        color: #6C757D;
+        font-size: 18px;
+    }
+
+    .stats-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        padding: 20px 30px;
+        background: #F8F9FA;
+        border-top: 1px solid #E1E5E9;
+    }
+
+    .stat-card {
+        background: #FFFFFF;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stat-number {
+        font-size: 2em;
+        font-weight: bold;
+        color: #004AAD;
+        margin-bottom: 5px;
+    }
+
+    .stat-label {
+        color: #6C757D;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+</style>
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1> Payment Allocation System</h1>
+            <p>Allocate payments to verified and awarded applicants</p>
+        </div>
+
+        <div class="controls">
+            <div class="search-section">
+                <input type="text" class="search-input" id="searchInput" placeholder="Enter National ID to search...">
+                <button class="search-btn" onclick="searchApplicant()"> Search</button>
+                
+            </div>
+        </div>
+
+
+
+        <div class="table-container">
+            <div id="searchResults" style="display: none;">
+                <table class="applicants-table">
+                    <thead>
+                        <tr>
+                            <th>National ID</th>
+                            <th>Full Name</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Awarded Amount</th>
+                            <th>Allocated Amount</th>
+                            <th>Cheque No.</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicantsTableBody">
+                        <!-- Table content will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="noSearchMessage" class="no-results">
+                <h3> Search for a Student</h3>
+                <p>Enter a National ID above to view and allocate payments to verified students.</p>
+            </div>
+            
+            <div id="notFoundMessage" class="no-results" style="display: none;">
+                <h3> Student Not Found</h3>
+                <p>No verified and awarded student found with the entered National ID.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="success-message" id="successMessage">
+        Payment allocated successfully! 
+    </div>
+
+    <script>
+        
+        function renderTable(applicant) {
+            const tableBody = document.getElementById('applicantsTableBody');
+            
+            tableBody.innerHTML = `
+                <tr>
+                    <td><strong>${applicant.nationalId}</strong></td>
+                    <td>${applicant.fullName}</td>
+                    <td>${applicant.phone}</td>
+                    <td>
+                        <span class="status-badge ${applicant.allocated ? 'status-allocated' : 'status-verified'}">
+                            ${applicant.allocated ? 'Allocated' : 'Verified'}
+                        </span>
+                    </td>
+                    <td><strong>KES ${applicant.awardedAmount.toLocaleString()}</strong></td>
+                    <td>
+                        ${applicant.allocated ? 
+                            `<strong>KES ${applicant.allocatedAmount.toLocaleString()}</strong>` : 
+                            `<input type="number" class="amount-input" id="amount_${applicant.id}" placeholder="Amount" max="${applicant.awardedAmount}">`
+                        }
+                    </td>
+                    <td>
+                        ${applicant.allocated ? 
+                            `<strong>${applicant.chequeNo}</strong>` : 
+                            `<input type="text" class="cheque-input" id="cheque_${applicant.id}" placeholder="Cheque No.">`
+                        }
+                    </td>
+                    <td>
+                        <button class="allocate-btn" onclick="allocatePayment(${applicant.id})" ${applicant.allocated ? 'disabled' : ''}>
+                            ${applicant.allocated ? ' Allocated' : ' Allocate'}
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }
+
+        function searchApplicant() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                showNoSearchMessage();
+                return;
+            }
+            
+            const foundApplicant = applicants.find(applicant => 
+                applicant.nationalId.toLowerCase() === searchTerm
+            );
+            
+            if (foundApplicant) {
+                renderTable(foundApplicant);
+                showSearchResults();
+            } else {
+                showNotFoundMessage();
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            showNoSearchMessage();
+        }
+
+        function showSearchResults() {
+            document.getElementById('searchResults').style.display = 'block';
+            document.getElementById('noSearchMessage').style.display = 'none';
+            document.getElementById('notFoundMessage').style.display = 'none';
+        }
+
+        function showNoSearchMessage() {
+            document.getElementById('searchResults').style.display = 'none';
+            document.getElementById('noSearchMessage').style.display = 'block';
+            document.getElementById('notFoundMessage').style.display = 'none';
+        }
+
+        function showNotFoundMessage() {
+            document.getElementById('searchResults').style.display = 'none';
+            document.getElementById('noSearchMessage').style.display = 'none';
+            document.getElementById('notFoundMessage').style.display = 'block';
+        }
+
+        function allocatePayment(applicantId) {
+            const applicant = applicants.find(a => a.id === applicantId);
+            const amountInput = document.getElementById(`amount_${applicantId}`);
+            const chequeInput = document.getElementById(`cheque_${applicantId}`);
+            
+            const allocatedAmount = parseFloat(amountInput.value);
+            const chequeNo = chequeInput.value.trim();
+            
+            if (!allocatedAmount || allocatedAmount <= 0) {
+                alert('Please enter a valid allocation amount.');
+                return;
+            }
+            
+            if (allocatedAmount > applicant.awardedAmount) {
+                alert(`Allocation amount cannot exceed awarded amount of KES ${applicant.awardedAmount.toLocaleString()}.`);
+                return;
+            }
+            
+            if (!chequeNo) {
+                alert('Please enter a cheque number.');
+                return;
+            }
+            
+            // Check if cheque number already exists
+            const existingCheque = applicants.find(a => a.chequeNo === chequeNo && a.id !== applicantId);
+            if (existingCheque) {
+                alert('This cheque number is already in use. Please enter a unique cheque number.');
+                return;
+            }
+            
+            // Update applicant data
+            applicant.allocatedAmount = allocatedAmount;
+            applicant.chequeNo = chequeNo;
+            applicant.allocated = true;
+            
+            // Show success message
+            showSuccessMessage();
+            
+            // Re-render table for the current applicant
+            renderTable(applicant);
+        }
+
+        function showSuccessMessage() {
+            const message = document.getElementById('successMessage');
+            message.classList.add('show');
+            setTimeout(() => {
+                message.classList.remove('show');
+            }, 3000);
+        }
+
+        // Handle Enter key in search input
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchApplicant();
+            }
+        });
+
+        // Initialize the page
+        showNoSearchMessage();
+    </script>
+</body>
+</html>

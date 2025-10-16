@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicant Message System</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+
+
+        .view-response-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: orange(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .view-response-btn:hover {
+            background: orange(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .form-section {
+            display: block;
+        }
+
+        .response-section {
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4facfe;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(green);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px green(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #00c851 0%, #00ff88 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .response-lookup {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .response-lookup h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .lookup-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .lookup-input input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .lookup-input input:focus {
+            outline: none;
+            border-color: blue;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .lookup-btn {
+            background: linear-gradient(135deg,blue);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .lookup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px blue(79, 172, 254, 0.3);
+        }
+
+        .response-display {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .response-display h3 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .response-item {
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid blue;
+            transition: all 0.3s ease;
+        }
+
+        .response-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .response-item h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .response-item p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .response-item .timestamp {
+            font-size: 0.9em;
+            color: #999;
+            font-style: italic;
+        }
+
+        .back-btn {
+            background: orange;
+            color: black;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            background: orange;
+            transform: translateY(-2px);
+        }
+
+        .no-response {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 40px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .sample-ids {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid blue;
+        }
+
+        .sample-ids h4 {
+            color:blue;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .sample-ids p {
+            color: #555;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .admin-response {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .admin-response h4 {
+            color: white;
+            margin-bottom: 8px;
+        }
+        
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .view-response-btn {
+                position: static;
+                background-color: orange;
+                margin-top: 20px;
+                width: 100%;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .lookup-input {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <div class="top-nav">
+        <a href="index.html" class="btn">LOG OUT</a>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Applicant Portal</h1>
+            <p>Send messages to admin and view responses</p>
+            <button class="view-response-btn" onclick="showResponseSection()">View Admin Response</button>
+        </div>
+
+        <div class="main-content">
+            <!-- Message Form Section -->
+            <div class="form-section" id="formSection">
+                <div class="success-message" id="successMessage">
+                    <strong>Success!</strong> Your message has been sent successfully. You will receive a response shortly.
+                </div>
+
+                <form id="messageForm">
+                    <div class="form-group">
+                        <label for="nationalId">National ID</label>
+                        <input type="text" id="nationalId" name="nationalId" required placeholder="Enter your National ID">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required placeholder="Type your message here..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+
+            <!-- Response Viewing Section -->
+            <div class="response-section" id="responseSection">
+                <button class="back-btn" onclick="showFormSection()">Back to Form</button>
+                
+                <div class="response-lookup">
+                    <h3>View Admin Responses</h3>
+                    <p style="color: black; margin-bottom: 15px;">Enter your National ID to view responses from the admin</p>
+                    <div class="lookup-input">
+                        <input type="text" id="lookupId" placeholder="Enter your National ID" maxlength="20">
+                        <button class="lookup-btn" onclick="lookupResponse()">View Response</button>
+                    </div>
+
+                <div class="response-display" id="responseDisplay">
+                    <!-- Responses will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data storage (in a real app, this would be a database)
+        let messages = [];
+        let responses = {};
+
+        // Initialize with sample responses from admin
+        responses['39539726'] = [
+            {
+                message: "Hello admin, I need help with my application status.",
+                response: "Dear applicant, your application is currently under review. You will receive an update within 5 business days. Please ensure all required documents are submitted.",
+                timestamp: "2025-07-08 10:30 AM"
+            }
+        ];
+
+        responses['87654321'] = [
+            {
+                message: "Can you help me with document requirements?",
+                response: "Please submit your birth certificate, passport copy, and proof of residence. All documents should be certified copies. You can submit them at our office or via email.",
+                timestamp: "2025-07-08 11:15 AM"
+            }
+        ];
+
+        responses['11111111'] = [
+            {
+                message: "I submitted my application last week. What's the status?",
+                response: "Your application has been received and is being processed. Current processing time is 7-10 business days.",
+                timestamp: "2025-07-07 09:00 AM"
+            },
+            {
+                message: "Do I need to submit additional documents?",
+                response: "Yes, we need your educational certificates. Please submit certified copies within 3 days to avoid delays.",
+                timestamp: "2025-07-08 14:20 PM"
+            }
+        ];
+
+        // Form submission handler
+        document.getElementById('messageForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nationalId = document.getElementById('nationalId').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            if (!nationalId || !message) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Store the message
+            messages.push({
+                nationalId: nationalId,
+                message: message,
+                timestamp: new Date().toLocaleString()
+            });
+            
+            // Simulate admin response (in real app, admin would respond later)
+            setTimeout(() => {
+                if (!responses[nationalId]) {
+                    responses[nationalId] = [];
+                }
+                responses[nationalId].push({
+                    message: message,
+                    response: "Thank you for your message. We have received your inquiry and will respond within 24 hours. If this is urgent, please call our support line.",
+                    timestamp: new Date().toLocaleString()
+                });
+            }, 1000);
+            
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.style.display = 'block';
+            
+            // Clear form
+            document.getElementById('messageForm').reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 5000);
+        });
+
+        // Show response section
+        function showResponseSection() {
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('responseSection').style.display = 'block';
+            document.getElementById('responseDisplay').style.display = 'none';
+            document.getElementById('lookupId').value = '';
+        }
+
+        // Show form section
+        function showFormSection() {
+            document.getElementById('formSection').style.display = 'block';
+            document.getElementById('responseSection').style.display = 'none';
+            document.getElementById('responseDisplay').style.display = 'none';
+        }
+
+        // Look up response
+        function lookupResponse() {
+            const nationalId = document.getElementById('lookupId').value.trim();
+            const responseDisplay = document.getElementById('responseDisplay');
+            
+            if (!nationalId) {
+                alert('Please enter your National ID');
+                return;
+            }
+            
+            if (responses[nationalId] && responses[nationalId].length > 0) {
+                let html = '<h3> Your Messages and Admin Responses</h3>';
+                
+                responses[nationalId].forEach((item, index) => {
+                    html += `
+                        <div class="response-item">
+                            <h4> Your Message:</h4>
+                            <p>${item.message}</p>
+                            <div class="admin-response">
+                                <h4>Admin Response:</h4>
+                                <p>${item.response}</p>
+                            </div>
+                            <div class="timestamp"> Response Time: ${item.timestamp}</div>
+                        </div>
+                    `;
+                });
+                
+                responseDisplay.innerHTML = html;
+                responseDisplay.style.display = 'block';
+            } else {
+                responseDisplay.innerHTML = `
+                    <div class="no-response">
+                        <h3>No Responses Found</h3>
+                        <p>No responses found for National ID: <strong>${nationalId}</strong></p>
+                        <p>Please check your ID or send a message first.</p>
+                    </div>
+                `;
+                responseDisplay.style.display = 'block';
+            }
+        }
+
+        // Allow Enter key to trigger lookup
+        document.getElementById('lookupId').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                lookupResponse();
+            }
+        });
+
+        // Add some visual feedback when typing
+        document.getElementById('lookupId').addEventListener('input', function() {
+            const responseDisplay = document.getElementById('responseDisplay');
+            if (responseDisplay.style.display === 'block' && this.value.trim() === '') {
+                responseDisplay.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

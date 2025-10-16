@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bursary Application Form</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+        .btn {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .optional {
+            color: #7f8c8d;
+            font-weight: normal;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group.error input,
+        .form-group.error select {
+            border-color: #e74c3c;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .conditional-field {
+            margin-top: 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #c3e6cb;
+            text-align: center;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Bursary Application Form</h1>
+            <p>Complete your application for financial assistance</p>
+            
+        </div>
+        
+        <div class="main-content">
+            <div class="success-message" id="successMessage">
+                <strong>Success!</strong> Your application form has been submitted successfully.
+            </div>
+            
+            <div class="form-container" id="formContainer">
+                <form id="applicationForm">
+                    <!-- Personal Information -->
+                    <div class="form-section">
+                        <h2 class="section-title">Personal Information</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nationalId">National ID Number <span class="required">*</span></label>
+                                <input type="text" id="nationalId" name="nationalId" required pattern="[0-9]+" placeholder="Enter numbers only">
+                                <div class="error-message">Please enter numbers only</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="fullName">Full Name <span class="required">*</span></label>
+                                <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                                <div class="error-message">Please enter your full name</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="hasDisability">Person with Disability <span class="optional">(Optional)</span></label>
+                                <select id="hasDisability" name="hasDisability">
+                                    <option value="">Select an option</option>
+                                    <option value="no">No</option>
+                                    <option value="yes">Yes</option>
+                                </select>
+                                
+                                <div id="disabilityType" class="conditional-field hidden">
+                                    <label for="disabilityDetails">Type of Disability:</label>
+                                    <input type="text" id="disabilityDetails" name="disabilityDetails" placeholder="Specify your disability">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="gender">Gender <span class="required">*</span></label>
+                                <select id="gender" name="gender" required>
+                                    <option value="">Select gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                                <div class="error-message">Please select your gender</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Information -->
+                    <div class="form-section">
+                        <h2 class="section-title">Contact Information</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="mobileNumber">Mobile Number <span class="required">*</span></label>
+                                <input type="tel" id="mobileNumber" name="mobileNumber" required placeholder="e.g., +254700000000">
+                                <div class="error-message">Please enter a valid mobile number</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                                <div class="error-message">Please enter a valid email address</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="parentPhone">Parent/Guardian Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="parentPhone" name="parentPhone" required placeholder="e.g., +254700000000">
+                                <div class="error-message">Please enter parent/guardian phone number</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="parentNationalId">Parent/Guardian National ID <span class="required">*</span></label>
+                                <input type="text" id="parentNationalId" name="parentNationalId" required pattern="[0-9]+" placeholder="Enter numbers only">
+                                <div class="error-message">Please enter numbers only</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Location Information -->
+                    <div class="form-section">
+                        <h2 class="section-title">Location Information</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="constituency">Constituency <span class="required">*</span></label>
+                                <select id="constituency" name="constituency" required>
+                                    <option value="">Select constituency</option>
+                                    <option value="cheptiret">Cheptiret</option>
+                                    <option value="tulwet">Tulwet</option>
+                                    <option value="tarakwa">Tarakwa</option>
+                                    <option value="rececourse">Rececourse</option>
+                                </select>
+                                <div class="error-message">Please select your constituency</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="ward">Ward <span class="required">*</span></label>
+                                <select id="ward" name="ward" required>
+                                    <option value="">Select ward</option>
+                                    <option value="cheptiret">Cheptiret</option>
+                                    <option value="tulwet">Tulwet</option>
+                                    <option value="tarakwa">Tarakwa</option>
+                                    <option value="rececourse">Rececourse</option>
+                                </select>
+                                <div class="error-message">Please select your ward</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="location">Location <span class="required">*</span></label>
+                                <select id="location" name="location" required>
+                                    <option value="">Select location</option>
+                                    <option value="kapkoi">Kapkoi</option>
+                                    <option value="kesses">Kesses</option>
+                                    <option value="kipchamo">Kipchamo</option>
+                                    <option value="megun">Megun</option>
+                                </select>
+                                <div class="error-message">Please select your location</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="sublocation">Sub-location <span class="required">*</span></label>
+                                <select id="sublocation" name="sublocation" required>
+                                    <option value="">Select sub-location</option>
+                                    <option value="rececourse">Rececourse</option>
+                                    <option value="saroiyot">Saroiyot</option>
+                                    <option value="lengut">Lengut</option>
+                                    <option value="magundo">Magundo</option>
+                                    <option value="kaptumo">Kaptumo</option>
+                                    <option value="cheptiret">Cheptiret</option>
+                                    <option value="emgwen">Emgwen</option>
+                                    <option value="kesses">Kesses</option>
+                                    <option value="tulwet">Tulwet</option>
+                                    <option value="koisagat">Koisagat</option>
+                                    <option value="lingwai">Lingwai</option>
+                                    <option value="tarakwa">Tarakwa</option>
+                                    <option value="lainguse">Lainguse</option>
+                                    <option value="kipkurere">Kipkurere</option>
+                                    <option value="chagaiya">Chagaiya</option>
+                                </select>
+                                <div class="error-message">Please select your sub-location</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Academic Information -->
+                    <div class="form-section">
+                        <h2 class="section-title">Academic Information</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="institutionName">Name of Institution <span class="required">*</span></label>
+                                <input type="text" id="institutionName" name="institutionName" required placeholder="Enter institution name">
+                                <div class="error-message">Please enter your institution name</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="admissionNumber">Student Admission/Registration Number <span class="required">*</span></label>
+                                <input type="text" id="admissionNumber" name="admissionNumber" required placeholder="Enter admission number">
+                                <div class="error-message">Please enter your admission number</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="course">Course <span class="required">*</span></label>
+                            <input type="text" id="course" name="course" required placeholder="Enter your course">
+                            <div class="error-message">Please enter your course</div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="modeOfStudy">Mode of Study <span class="required">*</span></label>
+                                <select id="modeOfStudy" name="modeOfStudy" required>
+                                    <option value="">Select mode of study</option>
+                                    <option value="full_time">Full Time</option>
+                                    <option value="part_time">Part Time</option>
+                                </select>
+                                <div class="error-message">Please select your mode of study</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="levelOfStudy">Level of Study <span class="required">*</span></label>
+                                <select id="levelOfStudy" name="levelOfStudy" required>
+                                    <option value="">Select level of study</option>
+                                    <option value="postgraduate">Postgraduate</option>
+                                    <option value="undergraduate">Undergraduate</option>
+                                    <option value="diploma">Diploma</option>
+                                    <option value="certificate">Certificate</option>
+                                    <option value="artisan">Artisan</option>
+                                </select>
+                                <div class="error-message">Please select your level of study</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="yearOfStudy">Year of Study <span class="required">*</span></label>
+                                <input type="text" id="yearOfStudy" name="yearOfStudy" required placeholder="e.g., First Year, Second Year">
+                                <div class="error-message">Please enter your year of study</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="currentSemester">Current Semester <span class="required">*</span></label>
+                                <input type="text" id="currentSemester" name="currentSemester" required placeholder="e.g., Semester 1, Semester 2">
+                                <div class="error-message">Please enter your current semester</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="courseDuration">Course Duration <span class="required">*</span></label>
+                            <input type="text" id="courseDuration" name="courseDuration" required placeholder="e.g., 4 years, 2 years">
+                            <div class="error-message">Please enter your course duration</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Family Information -->
+                    <div class="form-section">
+                        <h2 class="section-title">Family Information</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="familyStatus">Family Status <span class="required">*</span></label>
+                                <select id="familyStatus" name="familyStatus" required>
+                                    <option value="">Select family status</option>
+                                    <option value="orphan">Orphan</option>
+                                    <option value="single_parent">Single Parent</option>
+                                    <option value="both_parents_alive">Both Parents Alive</option>
+                                </select>
+                                <div class="error-message">Please select your family status</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="familyIncome">Family Income (Monthly in KES) <span class="required">*</span></label>
+                                <input type="number" id="familyIncome" name="familyIncome" required min="0" placeholder="Enter monthly income">
+                                <div class="error-message">Please enter your family income</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Account Information -->
+                    <div class="form-section">
+                        <h2 class="section-title">Account Information</h2>
+                        
+                        <div class="form-group">
+                            <label for="dateOfRegistration">Date of Registration <span class="required">*</span></label>
+                            <input type="date" id="dateOfRegistration" name="dateOfRegistration" required>
+                            <div class="error-message">Please select registration date</div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Submit Application</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form elements
+        const form = document.getElementById('applicationForm');
+        const hasDisabilitySelect = document.getElementById('hasDisability');
+        const disabilityTypeDiv = document.getElementById('disabilityType');
+        const successMessage = document.getElementById('successMessage');
+        const formContainer = document.getElementById('formContainer');
+
+        // Show/hide disability type field
+        hasDisabilitySelect.addEventListener('change', function() {
+            if (this.value === 'yes') {
+                disabilityTypeDiv.classList.remove('hidden');
+                document.getElementById('disabilityDetails').required = true;
+            } else {
+                disabilityTypeDiv.classList.add('hidden');
+                document.getElementById('disabilityDetails').required = false;
+            }
+        });
+
+        // Real-time validation for national ID fields
+        document.getElementById('nationalId').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        document.getElementById('parentNationalId').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        // Form validation
+        function validateForm() {
+            let isValid = true;
+            const requiredFields = form.querySelectorAll('[required]');
+            
+            requiredFields.forEach(field => {
+                const formGroup = field.closest('.form-group');
+                
+                if (!field.value.trim()) {
+                    formGroup.classList.add('error');
+                    isValid = false;
+                } else {
+                    formGroup.classList.remove('error');
+                }
+                
+                // Special validation for national ID fields
+                if ((field.id === 'nationalId' || field.id === 'parentNationalId') && field.value) {
+                    if (!/^[0-9]+$/.test(field.value)) {
+                        formGroup.classList.add('error');
+                        isValid = false;
+                    }
+                }
+            });
+            
+            return isValid;
+        }
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Hide form and show success message
+            formContainer.style.display = 'none';
+            successMessage.classList.add('show');
+            successMessage.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Real-time validation on input
+        const inputs = form.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                const formGroup = this.closest('.form-group');
+                
+                if (this.hasAttribute('required') && !this.value.trim()) {
+                    formGroup.classList.add('error');
+                } else {
+                    formGroup.classList.remove('error');
+                }
+            });
+        });
+
+        // Set today's date as default for registration date
+        document.getElementById('dateOfRegistration').value = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>
+    

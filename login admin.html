@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login System</title>
+    <link rel="stylesheet" href="style.css"> <!-- Link to CSS file -->
+    <style>
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg,blue);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: #333;
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg,green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px green(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: green;
+            border: 2px solid black;
+            margin-top: 15px;
+        }
+
+        .btn-secondary:hover {
+            background:green;
+            color:white;
+        }
+
+        /* Forgot Password Link Styles */
+        .forgot-password-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-password-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password-link a:hover {
+            color: #5a67d8;
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Admin Dashboard Styles */
+        .admin-dashboard {
+            background: #f8f9fa;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dashboard-header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .dashboard-nav {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            background: green;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: green;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: green;
+        }
+
+        .nav-btn.logout {
+            background: orange;
+            margin-left: auto;
+        }
+
+        .nav-btn.logout:hover {
+            background: orange;
+        }
+
+        .dashboard-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .content-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid blue;
+        }
+
+        .card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, blue);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+            
+            .dashboard-nav {
+                flex-direction: column;
+            }
+            
+            .nav-btn.logout {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+   <!-- Login Form -->
+    <div class="container" id="loginContainer">
+        <div class="login-header">
+            <h1>Admin Login</h1>
+            <p>Enter your credentials to access the admin panel</p>
+        </div>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Login</button>
+
+        </form>
+        
+        <!-- Forgot Password Link -->
+        <div class="forgot-password-link">
+            <a href="password reset.html">Forgot Password?</a>
+        </div>
+        
+        <div id="errorMessage" class="error-message hidden"></div>
+        <div id="successMessage" class="success-message hidden"></div>
+    </div>
+
+   c
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard hidden" id="adminDashboard">
+        <div class="dashboard-header">
+            <h1 id="dashboardTitle">Admin Dashboard</h1>
+            <p id="dashboardSubtitle">Welcome to the admin panel</p>
+        </div>
+        
+        <div class="dashboard-nav" id="dashboardNav">
+            <!-- Navigation buttons will be dynamically added based on role -->
+        </div>
+        
+        
+    <script>
+        // Sample admin data - In a real application, this would come from a database
+            const adminData = {
+    'admin1': { password: 'pass123', role: 'verifier', name: 'John Verifier' },
+    'admin2': { password: 'pass456', role: 'allocator', name: 'Sarah Allocator' },
+    'admin3': { password: 'pass789', role: 'awarder', name: 'Mike Awarder' },
+    'superadmin': { password: 'super123', role: 'super_admin', name: 'Super Administrator' }
+};
+
+        let currentUser = null;
+
+        // DOM elements
+        const loginContainer = document.getElementById('loginContainer');
+        const resetContainer = document.getElementById('resetContainer');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const loginForm = document.getElementById('loginForm');
+        const resetForm = document.getElementById('resetForm');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const resetErrorMessage = document.getElementById('resetErrorMessage');
+        const resetSuccessMessage = document.getElementById('resetSuccessMessage');
+        const dashboardTitle = document.getElementById('dashboardTitle');
+        const dashboardSubtitle = document.getElementById('dashboardSubtitle');
+        const dashboardNav = document.getElementById('dashboardNav');
+
+        // Show/hide elements
+        function showElement(element) {
+            element.classList.remove('hidden');
+        }
+
+        function hideElement(element) {
+            element.classList.add('hidden');
+        }
+
+        // Show messages
+        function showMessage(messageElement, text, isError = false) {
+            messageElement.textContent = text;
+            showElement(messageElement);
+            setTimeout(() => hideElement(messageElement), 5000);
+        }
+
+        // Login form handler
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (adminData[username] && adminData[username].password === password) {
+                currentUser = {
+                    username: username,
+                    role: adminData[username].role,
+                    name: adminData[username].name
+                };
+                
+                showAdminDashboard();
+            } else {
+                showMessage(errorMessage, 'Invalid username or password', true);
+            }
+        });
+
+        // Reset form handler
+        resetForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('resetUsername').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (!adminData[username]) {
+                showMessage(resetErrorMessage, 'Username not found', true);
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showMessage(resetErrorMessage, 'Passwords do not match', true);
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                showMessage(resetErrorMessage, 'Password must be at least 6 characters long', true);
+                return;
+            }
+            
+            // Update password
+            adminData[username].password = newPassword;
+            showMessage(resetSuccessMessage, 'Password reset successfully! You can now login with your new password.');
+            
+            // Reset form
+            resetForm.reset();
+            
+            // Go back to login after 2 seconds
+            setTimeout(() => {
+                hideElement(resetContainer);
+                showElement(loginContainer);
+            }, 2000);
+        });
+
+        // Show admin dashboard based on role
+    // Redirect to correct page based on user role
+function showAdminDashboard() {
+    const role = currentUser.role;
+
+    if (role === 'verifier') {
+        window.location.href = 'admin verifier.html';
+    } else if (role === 'allocator') {
+        window.location.href = 'admin allocates.html';
+    } else if (role === 'awarder') {
+        window.location.href = 'admin awards.html';
+    } else if (role === 'super_admin') {
+        window.location.href = 'admin dashboard.html'; // You can create a dashboard page that links to all others
+    } else {
+        showMessage(errorMessage, 'Unknown role: ' + role, true);
+    }
+}
+
+            
+            // Update header
+            dashboardTitle.textContent = `Welcome, ${currentUser.name}`;
+            dashboardSubtitle.textContent = `Role: ${currentUser.role.replace('_', ' ').toUpperCase()}`;
+            
+            // Create navigation based on role
+            createNavigation();
+            
+            // Show appropriate content
+            showRoleBasedContent();
+        
+
+        // Create navigation based on user role
+        function createNavigation() {
+            dashboardNav.innerHTML = '';
+            
+            if (currentUser.role === 'super_admin') {
+                // Super admin can access all pages
+                dashboardNav.innerHTML = `
+                    <button class="nav-btn active" onclick="showSection('overviewSection', this)">Overview</button>
+                    <button class="nav-btn" onclick="showSection('verifySection', this)">Verification</button>
+                    <button class="nav-btn" onclick="showSection('allocateSection', this)">Allocation</button>
+                    <button class="nav-btn" onclick="showSection('awardSection', this)">Awards</button>
+                    <button class="nav-btn logout" onclick="logout()">Logout</button>
+                `;
+            } else if (currentUser.role === 'verifier') {
+                dashboardNav.innerHTML = `
+                    <button class="nav-btn active" onclick="showSection('verifySection', this)">Verification</button>
+                    <button class="nav-btn logout" onclick="logout()">Logout</button>
+                `;
+            } else if (currentUser.role === 'allocator') {
+                dashboardNav.innerHTML = `
+                    <button class="nav-btn active" onclick="showSection('allocateSection', this)">Allocation</button>
+                    <button class="nav-btn logout" onclick="logout()">Logout</button>
+                `;
+            } else if (currentUser.role === 'awarder') {
+                dashboardNav.innerHTML = `
+                    <button class="nav-btn active" onclick="showSection('awardSection', this)">Awards</button>
+                    <button class="nav-btn logout" onclick="logout()">Logout</button>
+                `;
+            }
+        }
+
+        // Show content based on role
+        function showRoleBasedContent() {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show appropriate section
+            if (currentUser.role === 'super_admin') {
+                document.getElementById('overviewSection').classList.add('active');
+            } else if (currentUser.role === 'verifier') {
+                document.getElementById('verifySection').classList.add('active');
+            } else if (currentUser.role === 'allocator') {
+                document.getElementById('allocateSection').classList.add('active');
+            } else if (currentUser.role === 'awarder') {
+                document.getElementById('awardSection').classList.add('active');
+            }
+        }
+
+        // Show specific section
+        function showSection(sectionId, button) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked button
+            button.classList.add('active');
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            hideElement(adminDashboard);
+            showElement(loginContainer);
+            loginForm.reset();
+        }
+
+        // Forgot password handler
+        document.getElementById('forgotPasswordBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            hideElement(loginContainer);
+            showElement(resetContainer);
+        });
+
+        // Back to login handler
+        document.getElementById('backToLoginBtn').addEventListener('click', function() {
+            hideElement(resetContainer);
+            showElement(loginContainer);
+            resetForm.reset();
+        });
+    </script>
+</body>
+</html>

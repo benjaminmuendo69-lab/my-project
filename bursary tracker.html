@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bursary Tracking Portal</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg,yellow);
+            padding: 40px;
+            text-align: center;
+            color:black;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: orange(255, 255, 255, 0.2);
+            color: black;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .logout-btn:hover {
+            background: orange(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        .top-nav {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .top-nav .btn {
+            background:orange;
+            color: black;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .top-nav .btn:hover {
+            background: orange;
+            transform: translateY(-2px);
+        }
+
+        .search-section {
+            padding: 40px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .search-btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg,blue);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px blue(79, 172, 254, 0.3);
+        }
+
+        .search-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .content-area {
+            padding: 40px;
+            min-height: 400px;
+        }
+
+        .details-grid {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .details-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .details-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-color: #4facfe;
+        }
+
+        .card-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f8f9fa;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        .field-group {
+            margin-bottom: 20px;
+        }
+
+        .field-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .field-value {
+            font-size: 16px;
+            color: #333;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+        }
+
+        .field-value.empty {
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .status-verified {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-approved {
+            background: #cce5ff;
+            color: #004085;
+            border: 1px solid #99d6ff;
+        }
+
+        .status-allocated {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .amount-highlight {
+            font-size: 18px;
+            font-weight: 700;
+            color: #28a745;
+        }
+
+        .no-data-message {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .no-data-message h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #495057;
+        }
+
+        .no-data-message p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #f5c6cb;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #c3e6cb;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #4facfe;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .timeline {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: #e9ecef;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 20px 0;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e9ecef;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            top: 20px;
+            width: 16px;
+            height: 16px;
+            background: #4facfe;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #4facfe;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-marker {
+            right: -8px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-marker {
+            left: -8px;
+        }
+
+        .timeline-date {
+            font-size: 12px;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .timeline-description {
+            font-size: 14px;
+            color: #6c757d;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .search-section {
+                padding: 30px 20px;
+            }
+            
+            .search-form {
+                flex-direction: column;
+            }
+            
+            .content-area {
+                padding: 30px 20px;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                left: 0;
+                width: 100%;
+            }
+            
+            .timeline-content {
+                margin-left: 50px;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-marker,
+            .timeline-item:nth-child(even) .timeline-marker {
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+     <!-- Top Navigation -->
+    <div class="top-nav">
+        <a href="index.html" class="btn"> LOGOUT</a>
+    </div>
+    <div class="container">
+        <div class="header">
+            <button class="logout-btn" id="logoutBtn" onclick="logout()">Logout</button>
+            <h1>Bursary Tracking Portal</h1>
+            <p>Track your bursary application from submission to allocation</p>
+        </div>
+
+        <div class="search-section">
+            <div class="search-container">
+                <h2 class="search-title">Search Your Bursary Application</h2>
+                <form class="search-form" id="searchForm">
+                    <input type="text" 
+                           class="search-input" 
+                           id="nationalIdSearch" 
+                           placeholder="Enter your National ID" 
+                           required>
+                    <button type="submit" class="search-btn" id="searchBtn">Track Application</button>
+                </form>
+                <p style="text-align: center; color: #6c757d; font-size: 14px;">
+                    Enter your National ID to view your bursary application status and details
+                </p>
+                <div id="messageArea"></div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <!-- Default message when no search has been performed -->
+            <div class="no-data-message" id="defaultMessage">
+                <h3>Ready to Track Your Bursary</h3>
+                <p>Enter your National ID above to view your bursary application status, verification details, and allocation information.</p>
+            </div>
+
+            <!-- Loading message -->
+            <div class="loading" id="loadingMessage" style="display: none;">
+                Searching for your bursary application...
+            </div>
+
+            <!-- Status Timeline -->
+            <div class="timeline" id="statusTimeline" style="display: none;">
+                <h3 style="text-align: center; margin-bottom: 30px; color: #333;">Application Progress</h3>
+                <div id="timelineContent"></div>
+            </div>
+
+            <!-- Detailed Information Cards -->
+            <div class="details-grid" id="detailsGrid">
+                <!-- Student Information Card -->
+                <div class="details-card">
+                    <div class="card-header">
+                        <div class="card-title">Student Information</div>
+                        <div class="card-subtitle">Personal and academic details</div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label class="field-label">Full Name</label>
+                        <div class="field-value" id="fullName">Not loaded</div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label class="field-label">National ID</label>
+                        <div class="field-value" id="nationalId">Not loaded</div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label class="field-label">Email</label>
+                        <div class="field-value" id="email">Not loaded</div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label class="field-label">Phone</label>
+                        <div class="field-value" id="phone">Not loaded</div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label class="field-label">Institution</label>
+                        <div class="field-value" id="institution">Not loaded</div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label class="field-label">Admission Number</label>
+                        <div class="field-value" id="admissionNumber">Not loaded</div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label class="field-label">Year of Study</label>
+                        <div class="field-value" id="yearOfStudy">Not loaded</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label">Course</label>
+                        <div class="field-value" id="courseName">Not loaded</div>
+                    </div>
+                </div>
+
+                <!-- Verification Status Card -->
+                <div class="details-card">
+                    <div class="card-header">
+                        <div class="card-title">Verification Status</div>
+                        <div class="card-subtitle">Application verification details</div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label class="field-label">Verification Status</label>
+                        <div class="field-value" id="verificationStatus">Not loaded</div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label class="field-label">Verification Date</label>
+                        <div class="field-value" id="verificationDate">Not loaded</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label">Verified By</label>
+                        <div class="field-value" id="verifiedBy">Not loaded</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label">Verification Notes</label>
+                        <div class="field-value" id="verificationNotes">Not loaded</div>
+                    </div>
+                </div>
+
+                <!-- Award Information Card -->
+                <div class="details-card">
+                    <div class="card-header">
+                        <div class="card-title">Award Information</div>
+                        <div class="card-subtitle">Bursary award details</div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label class="field-label">Award Status</label>
+                        <div class="field-value" id="awardStatus">Not loaded</div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label class="field-label">Awarded Amount</label>
+                        <div class="field-value amount-highlight" id="awardedAmount">Not loaded</div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label class="field-label">Award Date</label>
+                        <div class="field-value" id="awardDate">Not loaded</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label">Award Category</label>
+                        <div class="field-value" id="awardCategory">Not loaded</div>
+                    </div>
+                </div>
+
+                <!-- Allocation Information Card -->
+                <div class="details-card">
+                    <div class="card-header">
+                        <div class="card-title">Allocation Information</div>
+                        <div class="card-subtitle">Payment allocation details</div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label class="field-label">Allocation Status</label>
+                        <div class="field-value" id="allocationStatus">Not loaded</div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label class="field-label">Allocated Amount</label>
+                        <div class="field-value amount-highlight" id="allocatedAmount">Not loaded</div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label class="field-label">Allocation Date</label>
+                        <div class="field-value" id="allocationDate">Not loaded</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label">Cheque Number</label>
+                        <div class="field-value" id="chequeNumber">Not loaded</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label">Payment Method</label>
+                        <div class="field-value" id="paymentMethod">Not loaded</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label">Disbursement Date</label>
+                        <div class="field-value" id="disbursementDate">Not loaded</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const API_BASE_URL = 'tracker.php'; 
+        let currentNationalId = '';
+
+        // DOM Elements
+        const searchForm = document.getElementById('searchForm');
+        const searchBtn = document.getElementById('searchBtn');
+        const nationalIdSearch = document.getElementById('nationalIdSearch');
+        const messageArea = document.getElementById('messageArea');
+        const defaultMessage = document.getElementById('defaultMessage');
+        const loadingMessage = document.getElementById('loadingMessage');
+        const statusTimeline = document.getElementById('statusTimeline');
+        const detailsGrid = document.getElementById('detailsGrid');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // Event Listeners
+        searchForm.addEventListener('submit', handleSearch);
+
+        function handleSearch(e) {
+            e.preventDefault();
+            
+            const nationalId = nationalIdSearch.value.trim();
+            
+            if (!nationalId) {
+                showMessage('Please enter your National ID', 'error');
+                return;
+            }
+            
+            searchBursaryApplication(nationalId);
+        }
+
+        function searchBursaryApplication(nationalId) {
+            showLoading();
+            currentNationalId = nationalId;
+            
+            // First, authenticate the student
+            fetch(API_BASE_URL + '?action=login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    national_id: nationalId
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Show logout button
+                    logoutBtn.style.display = 'block';
+                    
+                    // Fetch bursary details
+                    return fetchBursaryDetails(nationalId);
+                } else {
+                    throw new Error(data.message || 'Authentication failed');
+                }
+            })
+            .then(data => {
+                if (data.success) {
+                    displayBursaryInfo(data);
+                    fetchStatusHistory(nationalId);
+                } else {
+                    throw new Error(data.message || 'Failed to fetch bursary details');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showMessage(error.message || 'An error occurred while searching', 'error');
+            })
+            .finally(() => {
+                hideLoading();
+            });
+        }
+
+        function fetchBursaryDetails(nationalId) {
+            return fetch(API_BASE_URL + `?action=getBursaryDetails&national_id=${encodeURIComponent(nationalId)}`)
+                .then(response => response.json());
+        }
+
+        function fetchStatusHistory(nationalId) {
+            fetch(API_BASE_URL + `?action=getStatusHistory&national_id=${encodeURIComponent(nationalId)}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        displayStatusTimeline(data.history);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching status history:', error);
+                });
+        }
+
+        function displayBursaryInfo(data) {
+            const student = data.student;
+            const applications = data.applications;
+            
+            if (applications.length === 0) {
+                showMessage('No bursary applications found for this National ID', 'error');
+                return;
+            }
+            
+            // Use the most recent application
+            const application = applications[0];
+            
+            // Populate student information
+            document.getElementById('fullName').textContent = student.full_name || 'Not available';
+            document.getElementById('nationalId').textContent = student.national_id || 'Not available';
+            document.getElementById('email').textContent = student.email || 'Not available';
+            document.getElementById('phone').textContent = student.phone || 'Not available';
+            document.getElementById('institution').textContent = application.institution || 'Not available';
+            document.getElementById('admissionNumber').textContent = application.admission_number || 'Not available';
+            document.getElementById('yearOfStudy').textContent = application.year_of_study || 'Not available';
+            document.getElementById('courseName').textContent = application.course_name || 'Not available';
+            
+            // Populate verification information
+            const verificationStatus = application.verification.status || 'Pending';
+            document.getElementById('verificationStatus').innerHTML = `<span class="status-badge ${getStatusClass(verificationStatus)}">${verificationStatus}</span>`;
+            document.getElementById('verificationDate').textContent = application.verification.date || 'Not available';
+            document.getElementById('verifiedBy').textContent = application.verification.verified_by || 'Not available';
+            document.getElementById('verificationNotes').textContent = application.verification.notes || 'Not available';
+            
+            // Populate award information
+            const awardStatus = application.award.status || 'Pending';
+            document.getElementById('awardStatus').innerHTML = `<span class="status-badge ${getStatusClass(awardStatus)}">${awardStatus}</span>`;
+            document.getElementById('awardedAmount').textContent = application.award.amount ? `KES ${parseFloat(application.award.amount).toLocaleString()}` : 'Not available';
+            document.getElementById('awardDate').textContent = application.award.date || 'Not available';
+            document.getElementById('awardCategory').textContent = application.award.category || 'Not available';
+            
+            // Populate allocation information
+            const allocationStatus = application.allocation.status || 'Pending';
+            document.getElementById('allocationStatus').innerHTML = `<span class="status-badge ${getStatusClass(allocationStatus)}">${allocationStatus}</span>`;
+            document.getElementById('allocatedAmount').textContent = application.allocation.amount ? `KES ${parseFloat(application.allocation.amount).toLocaleString()}` : 'Not available';
+            document.getElementById('allocationDate').textContent = application.allocation.date || 'Not available';
+            document.getElementById('chequeNumber').textContent = application.allocation.cheque_number || 'Not available';
+            document.getElementById('paymentMethod').textContent = application.allocation.payment_method || 'Not available';
+            document.getElementById('disbursementDate').textContent = application.allocation.disbursement_date || 'Not available';
+            
+            // Show the results
+            defaultMessage.style.display = 'none';
+            detailsGrid.style.display = 'grid';
+            
+            // Remove empty classes
+            document.querySelectorAll('.field-value').forEach(field => {
+                if (field.textContent !== 'Not loaded' && field.textContent !== 'Not available') {
+                    field.classList.remove('empty');
+                }
+            });
+            
+            // Scroll to results
+            detailsGrid.scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'start' 
+            });
+        }
+
+        function displayStatusTimeline(history) {
+            const timelineContent = document.getElementById('timelineContent');
+            timelineContent.innerHTML = '';
+            
+            if (history.length === 0) {
+                timelineContent.innerHTML = '<p style="text-align: center; color: #6c757d;">No status history available</p>';
+                return;
+            }
+            
+            history.forEach((item, index) => {
+                const timelineItem = document.createElement('div');
+                timelineItem.className = 'timeline-item';
+                
+                timelineItem.innerHTML = `
+                    <div class="timeline-content">
+                        <div class="timeline-date">${formatDate(item.status_date)}</div>
+                        <div class="timeline-title">${item.status_to}</div>
+                        <div class="timeline-description">${item.notes || 'Status updated'}</div>
+                        ${item.changed_by ? `<div class="timeline-description"><strong>Changed by:</strong> ${item.changed_by}</div>` : ''}
+                    </div>
+                    <div class="timeline-marker"></div>
+                `;
+                
+                timelineContent.appendChild(timelineItem);
+            });
+            
+            statusTimeline.style.display = 'block';
+        }
+
+        function getStatusClass(status) {
+            const statusLower = status.toLowerCase();
+            switch(statusLower) {
+                case 'verified':
+                    return 'status-verified';
+                case 'approved':
+                    return 'status-approved';
+                case 'allocated':
+                case 'processed':
+                    return 'status-allocated';
+                case 'completed':
+                case 'disbursed':
+                    return 'status-completed';
+                default:
+                    return 'status-pending';
+            }
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'Not available';
+            const date = new Date(dateString);
+            return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
+        }
+
+        function showMessage(message, type) {
+            messageArea.innerHTML = `<div class="${type}-message">${message}</div>`;
+            setTimeout(() => {
+                messageArea.innerHTML = '';
+            }, 5000);
+        }
+
+        function showLoading() {
+            defaultMessage.style.display = 'none';
+            loadingMessage.style.display = 'block';
+            detailsGrid.style.display = 'none';
+            statusTimeline.style.display = 'none';
+            searchBtn.disabled = true;
+            searchBtn.textContent = 'Searching...';
+        }
+
+        function hideLoading() {
+            loadingMessage.style.display = 'none';
+            searchBtn.disabled = false;
+            searchBtn.textContent = 'Track Application';
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                fetch(API_BASE_URL + '?action=logout', {
+                    method: 'POST'
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // Clear the form and reset the page
+                    nationalIdSearch.value = '';
+                    currentNationalId = '';
+                    
+                    // Hide all sections
+                    detailsGrid.style.display = 'none';
+                    statusTimeline.style.display = 'none';
+                    logoutBtn.style.display = 'none';
+                    
+                    // Show default message
+                    defaultMessage.style.display = 'block';
+                    
+                    // Clear message area
+                    messageArea.innerHTML = '';
+                    
+                    showMessage('Logged out successfully', 'success');
+                })
+                .catch(error => {
+                    console.error('Logout error:', error);
+                    showMessage('Logout failed. Please try again.', 'error');
+                });
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Awards - Bursary Awards</title>
+    <link rel="stylesheet" href="style.css"> <!-- Link to CSS file -->
+    
+    <style>
+    .search-section {
+        background: #FFFFFF;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+    }
+
+    .search-container {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        align-items: center;
+    }
+
+    .search-box {
+        flex: 1;
+        position: relative;
+    }
+
+    .search-box input {
+        width: 100%;
+        padding: 15px 50px 15px 20px;
+        border: 2px solid #E1E5E9;
+        border-radius: 50px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: #FFFFFF;
+    }
+
+    .search-box input:focus {
+        outline: none;
+        border-color: #004AAD;
+        box-shadow: 0 0 0 3px rgba(0, 74, 173, 0.1);
+    }
+
+    .search-icon {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #004AAD;
+        font-size: 20px;
+    }
+
+    .search-btn {
+        padding: 15px 30px;
+        background: #004AAD;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .search-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 74, 173, 0.3);
+    }
+
+    .applicant-details {
+        display: none;
+        background: #FFFFFF;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+    }
+   
+
+    .applicant-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #F1F3F5;
+    }
+
+    .applicant-info h2 {
+        color: #004AAD;
+        font-size: 1.8rem;
+        margin-bottom: 5px;
+    }
+
+    .applicant-info .national-id {
+        color: #6C757D;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    .status-badge {
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .status-verified {
+        background: #D4EDDA;
+        color: #155724;
+        border: 2px solid #C3E6CB;
+    }
+
+    .status-rejected {
+        background: #F8D7DA;
+        color: #721C24;
+        border: 2px solid #F5C6CB;
+    }
+
+    .status-pending {
+        background: #FFF3CD;
+        color: #856404;
+        border: 2px solid #FFEEBA;
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .detail-card {
+        background: #F8F9FA;
+        padding: 20px;
+        border-radius: 10px;
+        border-left: 4px solid #004AAD;
+    }
+
+    .detail-card h3 {
+        color: #004AAD;
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+    }
+
+    .detail-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid #E1E5E9;
+    }
+
+    .detail-item:last-child {
+        border-bottom: none;
+    }
+
+    .detail-label {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .detail-value {
+        color: #6C757D;
+    }
+
+    .award-section {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        color: black;
+        margin-top: 30px;
+    }
+
+    .award-section h3 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 1.5rem;
+    }
+
+    .award-form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        align-items: end;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group label {
+        margin-bottom: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 12px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        background: rgba(7, 137, 117, 0.1);
+        color: #FFFFFF;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+
+    .form-group input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: #FFFFFF;
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .award-btn {
+        padding: 12px 30px;
+        background: green;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .award-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+    }
+
+    .award-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .awarded-section {
+        background: #D4EDDA;
+        padding: 20px;
+        border-radius: 10px;
+        border: 2px solid #C3E6CB;
+        margin-top: 20px;
+    }
+
+    .awarded-section h3 {
+        color: #155724;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .awarded-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+
+    .awarded-item {
+        background: #FFFFFF;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    .awarded-item .label {
+        font-weight: 600;
+        color: #155724;
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+    }
+
+    .awarded-item .value {
+        color: #004AAD;
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+
+    .alert {
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        text-align: center;
+        font-weight: 500;
+    }
+
+    .alert-success {
+        background: #D4EDDA;
+        color: #155724;
+        border: 2px solid #C3E6CB;
+    }
+
+    .alert-danger {
+        background: #F8D7DA;
+        color: #721C24;
+        border: 2px solid #F5C6CB;
+    }
+
+    .alert-info {
+        background: #CCE5FF;
+        color: #004085;
+        border: 2px solid #B8DAFF;
+    }
+
+    .not-found {
+        text-align: center;
+        padding: 40px;
+        color: #6C757D;
+        font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+        .search-container {
+            flex-direction: column;
+        }
+
+        .applicant-header {
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .details-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .award-form {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1> Bursary Awards</h1>
+            <p>Search and award verified applicants with bursary amounts</p>
+        </div>
+
+        <div class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Enter National ID to search applicant...">
+                    <div class="search-icon"></div>
+                </div>
+                <button class="search-btn" onclick="searchApplicant()">Search</button>
+            </div>
+
+            <div id="searchAlert" style="display: none;"></div>
+        </div>
+
+        <div id="applicantDetails" class="applicant-details">
+            <div class="applicant-header">
+                <div class="applicant-info">
+                    <h2 id="applicantName">-</h2>
+                    <div class="national-id">National ID: <span id="applicantNationalId">-</span></div>
+                </div>
+                <div class="status-badge" id="applicantStatus">-</div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-card">
+                    <h3>Personal Information</h3>
+                    <div class="detail-item">
+                        <span class="detail-label">Full Name:</span>
+                        <span class="detail-value" id="fullName">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Email:</span>
+                        <span class="detail-value" id="email">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Phone:</span>
+                        <span class="detail-value" id="phone">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Date of Birth:</span>
+                        <span class="detail-value" id="dateOfBirth">-</span>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <h3> Academic Information</h3>
+                    <div class="detail-item">
+                        <span class="detail-label">Institution:</span>
+                        <span class="detail-value" id="institution">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Course:</span>
+                        <span class="detail-value" id="course">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Year of Study:</span>
+                        <span class="detail-value" id="yearOfStudy">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Application Date:</span>
+                        <span class="detail-value" id="applicationDate">-</span>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <h3> Financial Information</h3>
+                    <div class="detail-item">
+                        <span class="detail-label">Requested Amount:</span>
+                        <span class="detail-value" id="requestedAmount">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Family Income:</span>
+                        <span class="detail-value" id="familyIncome">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Verification Status:</span>
+                        <span class="detail-value" id="verificationStatus">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Priority Level:</span>
+                        <span class="detail-value" id="priorityLevel">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="awardSection" class="award-section" style="display: none;">
+                <h3> Award Bursary</h3>
+                <form class="award-form" onsubmit="awardBursary(event)">
+                    <div class="form-group">
+                        <label>Award Amount (KES)</label>
+                        <input type="number" id="awardAmount" placeholder="Enter amount"" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Academic Year</label>
+                        <select id="academicYear" required>
+                            <option value="">Select Academic Year</option>
+                            <option value="2024/2025">2024/2025</option>
+                            <option value="2025/2026">2025/2026</option>
+                            <option value="2026/2027">2026/2027</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Award Category</label>
+                        <select id="awardCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="full">Full Scholarship</option>
+                            <option value="partial">Partial Scholarship</option>
+                            <option value="emergency">Emergency Grant</option>
+                            <option value="merit">Merit Award</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Remarks</label>
+                        <input type="text" id="remarks" placeholder="Additional remarks (optional)">
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="award-btn">Award Bursary</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="awardedSection" class="awarded-section" style="display: none;">
+                <h3> Bursary Already Awarded</h3>
+                <div class="awarded-details">
+                    <div class="awarded-item">
+                        <div class="label">Awarded Amount</div>
+                        <div class="value" id="awardedAmount">-</div>
+                    </div>
+                    <div class="awarded-item">
+                        <div class="label">Academic Year</div>
+                        <div class="value" id="awardedYear">-</div>
+                    </div>
+                    <div class="awarded-item">
+                        <div class="label">Award Date</div>
+                        <div class="value" id="awardedDate">-</div>
+                    </div>
+                    <div class="awarded-item">
+                        <div class="label">Category</div>
+                        <div class="value" id="awardedCategory">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample applicant data
+        const applicants = [
+            {
+                id: 1,
+                nationalId: "39539726",
+                firstName: "John",
+                lastName: "Doe",
+                email: "john.doe@email.com",
+                phone: "+254701234567",
+                dateOfBirth: "1999-05-15",
+                institution: "University of Nairobi",
+                course: "Computer Science",
+                yearOfStudy: "3rd Year",
+                applicationDate: "2024-01-15",
+                requestedAmount: 50000,
+                familyIncome: 25000,
+                status: "verified",
+                priorityLevel: "High",
+                awarded: false
+            },
+            {
+                id: 2,
+                nationalId: "23456789",
+                firstName: "Jane",
+                lastName: "Smith",
+                email: "jane.smith@email.com",
+                phone: "+254702345678",
+                dateOfBirth: "2000-08-22",
+                institution: "Kenyatta University",
+                course: "Engineering",
+                yearOfStudy: "2nd Year",
+                applicationDate: "2024-01-20",
+                requestedAmount: 45000,
+                familyIncome: 30000,
+                status: "verified",
+                priorityLevel: "Medium",
+                awarded: true,
+                awardDetails: {
+                    amount: 40000,
+                    academicYear: "2024/2025",
+                    category: "partial",
+                    date: "2024-02-01",
+                    remarks: "Partial scholarship awarded"
+                }
+            },
+            {
+                id: 3,
+                nationalId: "34567890",
+                firstName: "Michael",
+                lastName: "Johnson",
+                email: "michael.johnson@email.com",
+                phone: "+254703456789",
+                dateOfBirth: "1998-12-10",
+                institution: "Moi University",
+                course: "Medicine",
+                yearOfStudy: "4th Year",
+                applicationDate: "2024-01-25",
+                requestedAmount: 80000,
+                familyIncome: 20000,
+                status: "rejected",
+                priorityLevel: "Low",
+                awarded: false
+            }
+        ];
+
+        // Search for applicant
+        function searchApplicant() {
+            const nationalId = document.getElementById('searchInput').value.trim();
+            const alertDiv = document.getElementById('searchAlert');
+            
+            if (!nationalId) {
+                showAlert('Please enter a National ID', 'danger');
+                return;
+            }
+
+            const applicant = applicants.find(app => app.nationalId === nationalId);
+            
+            if (!applicant) {
+                showAlert('Applicant not found with National ID: ' + nationalId, 'danger');
+                document.getElementById('applicantDetails').style.display = 'none';
+                return;
+            }
+
+            displayApplicantDetails(applicant);
+            showAlert('Applicant found successfully!', 'success');
+        }
+
+        // Display applicant details
+        function displayApplicantDetails(applicant) {
+            document.getElementById('applicantDetails').style.display = 'block';
+            
+            // Basic info
+            document.getElementById('applicantName').textContent = `${applicant.firstName} ${applicant.lastName}`;
+            document.getElementById('applicantNationalId').textContent = applicant.nationalId;
+            
+            // Status badge
+            const statusBadge = document.getElementById('applicantStatus');
+            statusBadge.textContent = applicant.status;
+            statusBadge.className = `status-badge status-${applicant.status}`;
+            
+            // Personal information
+            document.getElementById('fullName').textContent = `${applicant.firstName} ${applicant.lastName}`;
+            document.getElementById('email').textContent = applicant.email;
+            document.getElementById('phone').textContent = applicant.phone;
+            document.getElementById('dateOfBirth').textContent = formatDate(applicant.dateOfBirth);
+            
+            // Academic information
+            document.getElementById('institution').textContent = applicant.institution;
+            document.getElementById('course').textContent = applicant.course;
+            document.getElementById('yearOfStudy').textContent = applicant.yearOfStudy;
+            document.getElementById('applicationDate').textContent = formatDate(applicant.applicationDate);
+            
+            // Financial information
+            document.getElementById('requestedAmount').textContent = formatCurrency(applicant.requestedAmount);
+            document.getElementById('familyIncome').textContent = formatCurrency(applicant.familyIncome);
+            document.getElementById('verificationStatus').textContent = applicant.status;
+            document.getElementById('priorityLevel').textContent = applicant.priorityLevel;
+            
+            // Show appropriate section based on status and award status
+            const awardSection = document.getElementById('awardSection');
+            const awardedSection = document.getElementById('awardedSection');
+            
+            if (applicant.status === 'verified') {
+                if (applicant.awarded) {
+                    // Show awarded details
+                    awardSection.style.display = 'none';
+                    awardedSection.style.display = 'block';
+                    
+                    document.getElementById('awardedAmount').textContent = formatCurrency(applicant.awardDetails.amount);
+                    document.getElementById('awardedYear').textContent = applicant.awardDetails.academicYear;
+                    document.getElementById('awardedDate').textContent = formatDate(applicant.awardDetails.date);
+                    document.getElementById('awardedCategory').textContent = applicant.awardDetails.category;
+                } else {
+                    // Show award form
+                    awardSection.style.display = 'block';
+                    awardedSection.style.display = 'none';
+                }
+            } else {
+                // Hide both sections for non-verified applicants
+                awardSection.style.display = 'none';
+                awardedSection.style.display = 'none';
+            }
+        }
+
+        // Award bursary
+        function awardBursary(event) {
+            event.preventDefault();
+            
+            const nationalId = document.getElementById('applicantNationalId').textContent;
+            const awardAmount = document.getElementById('awardAmount').value;
+            const academicYear = document.getElementById('academicYear').value;
+            const awardCategory = document.getElementById('awardCategory').value;
+            const remarks = document.getElementById('remarks').value;
+            
+            if (!awardAmount || !academicYear || !awardCategory) {
+                showAlert('Please fill in all required fields', 'danger');
+                return;
+            }
+
+            // Find and update the applicant
+            const applicant = applicants.find(app => app.nationalId === nationalId);
+            if (applicant) {
+                applicant.awarded = true;
+                applicant.awardDetails = {
+                    amount: parseInt(awardAmount),
+                    academicYear: academicYear,
+                    category: awardCategory,
+                    date: new Date().toISOString().split('T')[0],
+                    remarks: remarks
+                };
+                
+                // Refresh the display
+                displayApplicantDetails(applicant);
+                showAlert(`Bursary of ${formatCurrency(awardAmount)} awarded successfully!`, 'success');
+                
+                // Reset form
+                document.getElementById('awardAmount').value = '';
+                document.getElementById('academicYear').value = '';
+                document.getElementById('awardCategory').value = '';
+                document.getElementById('remarks').value = '';
+            }
+        }
+
+        // Show alert message
+        function showAlert(message, type) {
+            const alertDiv = document.getElementById('searchAlert');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.textContent = message;
+            alertDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Format currency
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-KE', {
+                style: 'currency',
+                currency: 'KES',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        // Allow search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchApplicant();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Upload </title>
+     <link rel="stylesheet" href="style.css">
+    <style>
+        
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color:black;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .document-option {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .document-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .document-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .upload-area input[type="file"] {
+            display: none;
+        }
+
+        .upload-btn:hover {
+            background: green;
+            transform: translateY(-2px);
+        }
+
+        .file-info {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f0f8ff;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .file-info.show {
+            display: block;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, green);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px green(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:disabled {
+            background: green;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .personal-info {
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1> Document Upload</h1>
+            <p>Please upload one of the required identity documents</p>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <form id="uploadForm" action="upload.php" method="POST" enctype="multipart/form-data">
+            <div class="personal-info">
+                <h3>Personal Information</h3>
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="natinal id">national id *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+            </div>
+
+            <div class="form-section">
+            <label for="national id">NATIONAL ID (Upload if you have National ID):</label>
+            <input type="file" name="national_id" id="national_id">
+        </div>
+
+        <div class="form-section">
+            <label for="birth certificate"> BIRTH CERTIFICATE(Upload birth certificate if no national ID):</label>
+            <input type="file" name="birth certificate" id="birth certificate">
+        </div>
+
+        <div class="form-section">
+            <label for="parent voter"> PARENT VOTER CARD (Upload if you lack both of above):</label>
+            <input type="file" name="parent voter" id="parent voter">
+        </div>
+              
+            <button type="submit" class="submit-btn">   Upload Documents </button>
+        </form>
+    </div>
+
+    <script>
+        let selectedFiles = [];
+        let currentDocumentType = '';
+
+        function selectDocument(type) {
+            currentDocumentType = type;
+            document.getElementById(type).checked = true;
+            
+            // Remove selected class from all options
+            document.querySelectorAll('.document-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            event.currentTarget.classList.add('selected');
+            
+            // Show upload section
+            document.getElementById('uploadSection').style.display = 'block';
+            
+            // Update file input requirements
+            updateFileRequirements(type);
+            
+            // Reset file selection
+            selectedFiles = [];
+            updateFileInfo();
+            updateSubmitButton();
+        }
+
+        function updateFileRequirements(type) {
+            const uploadContent = document.getElementById('uploadContent');
+            const fileInput = document.getElementById('fileInput');
+            
+            if (type === 'national_id') {
+                uploadContent.querySelector('p').textContent = 'Upload both front and back of your National ID';
+                fileInput.setAttribute('required', 'required');
+            } else {
+                uploadContent.querySelector('p').textContent = 'Upload your document';
+                fileInput.setAttribute('required', 'required');
+            }
+        }
+
+        // File upload handling
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        function handleFiles(files) {
+            selectedFiles = Array.from(files);
+            updateFileInfo();
+            updateSubmitButton();
+        }
+
+        function updateFileInfo() {
+            const fileInfo = document.getElementById('fileInfo');
+            
+            if (selectedFiles.length > 0) {
+                let html = '<h4>Selected Files:</h4>';
+                selectedFiles.forEach((file, index) => {
+                    const size = (file.size / (1024 * 1024)).toFixed(2);
+                    html += `<div style="margin: 8px 0; padding: 8px; background: white; border-radius: 5px;">
+                        <strong>${file.name}</strong> (${size} MB)
+                    </div>`;
+                });
+                fileInfo.innerHTML = html;
+                fileInfo.classList.add('show');
+            } else {
+                fileInfo.classList.remove('show');
+            }
+        }
+
+        function updateSubmitButton() {
+            const submitBtn = document.getElementById('submitBtn');
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            
+            const hasRequiredInfo = fullName && email && phone;
+            const hasDocumentType = currentDocumentType;
+            const hasFiles = selectedFiles.length > 0;
+            
+            if (currentDocumentType === 'national_id') {
+                // National ID requires both front and back
+                submitBtn.disabled = !(hasRequiredInfo && hasDocumentType && selectedFiles.length >= 2);
+            } else {
+                // Other documents require at least one file
+                submitBtn.disabled = !(hasRequiredInfo && hasDocumentType && hasFiles);
+            }
+        }
+
+        // Update submit button when personal info changes
+        document.getElementById('fullName').addEventListener('input', updateSubmitButton);
+        document.getElementById('email').addEventListener('input', updateSubmitButton);
+        document.getElementById('phone').addEventListener('input', updateSubmitButton);
+
+        // Form submission
+        document.getElementById('uploadForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            formData.append('fullName', document.getElementById('fullName').value);
+            formData.append('email', document.getElementById('email').value);
+            formData.append('phone', document.getElementById('phone').value);
+            formData.append('documentType', currentDocumentType);
+            
+            selectedFiles.forEach(file => {
+                formData.append('documents[]', file);
+            });
+            
+            // Show progress
+            const progressBar = document.getElementById('progressBar');
+            const progressFill = document.getElementById('progressFill');
+            progressBar.style.display = 'block';
+            
+            const xhr = new XMLHttpRequest();
+            
+            xhr.upload.onprogress = (e) => {
+                if (e.lengthComputable) {
+                    const percentComplete = (e.loaded / e.total) * 100;
+                    progressFill.style.width = percentComplete + '%';
+                }
+            };
+            
+            xhr.onload = () => {
+                progressBar.style.display = 'none';
+                
+                if (xhr.status === 200) {
+                    const response = JSON.parse(xhr.responseText);
+                    showMessage(response.message, response.success ? 'success' : 'error');
+                    
+                    if (response.success) {
+                        document.getElementById('uploadForm').reset();
+                        selectedFiles = [];
+                        currentDocumentType = '';
+                        updateFileInfo();
+                        updateSubmitButton();
+                        document.getElementById('uploadSection').style.display = 'none';
+                        document.querySelectorAll('.document-option').forEach(option => {
+                            option.classList.remove('selected');
+                        });
+                    }
+                } else {
+                    showMessage('Upload failed. Please try again.', 'error');
+                }
+            };
+            
+            xhr.onerror = () => {
+                progressBar.style.display = 'none';
+                showMessage('Network error. Please try again.', 'error');
+            };
+            
+            xhr.open('POST', 'upload.php');
+            xhr.send(formData);
+        });
+
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type} show`;
+            
+            setTimeout(() => {
+                messageDiv.classList.remove('show');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

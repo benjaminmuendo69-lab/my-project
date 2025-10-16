@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Bursary Eligibility Checker</title>
+        <link rel="stylesheet" href="style.css"> <!-- Link to CSS file -->
+        <a href="application form.html" class="btn">Application form</a>
+        <a href="index.html" class="btn">lOG OUT</a>
+        <style>
+              .conditional-field {
+                margin-top: 15px;
+                padding: 15px;
+                background: #f0f8ff;
+                border-radius: 8px;
+                border-left: 4px solid #4facfe;
+            }
+            
+            .result-container {
+                display: none;
+                margin-top: 30px;
+                padding: 25px;
+                border-radius: 15px;
+                text-align: center;
+            }
+            
+            .success-message {
+                background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+                color: #2c5530;
+                margin-bottom: 20px;
+                padding: 20px;
+                border-radius: 10px;
+                font-weight: 600;
+            }
+            
+            .eligibility-result {
+                background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+                padding: 25px;
+                border-radius: 15px;
+                border: 3px solid #ff6b6b;
+            }
+            
+            .percentage {
+                font-size: 3rem;
+                font-weight: 700;
+                color: #ff6b6b;
+                margin-bottom: 10px;
+            }
+            
+            .eligibility-text {
+                font-size: 1.2rem;
+                color: #333;
+                margin-bottom: 15px;
+            }
+            
+            .recommendation {
+                font-size: 1rem;
+                color: #666;
+                font-style: italic;
+            }
+            
+            .loading {
+                display: none;
+                text-align: center;
+                margin: 20px 0;
+            }
+            
+            .spinner {
+                border: 3px solid #f3f3f3;
+                border-top: 3px solid #4facfe;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                animation: spin 1s linear infinite;
+                margin: 0 auto 10px;
+            }
+            
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+            
+            .hidden {
+                display: none;
+            }
+            
+            @media (max-width: 768px) {
+                .header h1 {
+                    font-size: 2rem;
+                }
+                
+                .form-container {
+                    padding: 20px;
+                }
+                
+                .percentage {
+                    font-size: 2.5rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <div class="container">
+            <div class="header">
+                <h1>Bursary Eligibility Checker</h1>
+                <p>Check your eligibility before applying for the bursary program</p>
+            </div>
+            
+            <div class="form-container">
+                <form id="eligibilityForm">
+                    <div class="form-group">
+                        <label for="fullName">What are your official three names as they appear on National ID or Birth Certificate? *</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="Enter your full names">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nationalId">National ID Number *</label>
+                        <input type="text" id="nationalId" name="nationalId" required placeholder="Enter your National ID number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="constituency">Constituency *</label>
+                        <input type="text" id="constituency" name="constituency" required placeholder="Enter your constituency">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ward">Ward *</label>
+                        <input type="text" id="ward" name="ward" required placeholder="Enter your ward">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Location *</label>
+                        <input type="text" id="location" name="location" required placeholder="Enter your location">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sublocation">Sub-location *</label>
+                        <input type="text" id="sublocation" name="sublocation" required placeholder="Enter your sub-location">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="hasDisability">Do you have a disability? *</label>
+                        <select id="hasDisability" name="hasDisability" required>
+                            <option value="">Select an option</option>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                        
+                        <div id="disabilityType" class="conditional-field hidden">
+                            <label for="disabilityDetails">Please specify the type of disability:</label>
+                            <input type="text" id="disabilityDetails" name="disabilityDetails" placeholder="Specify your disability type">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="familyStatus">Family Status *</label>
+                        <select id="familyStatus" name="familyStatus" required>
+                            <option value="">Select your family status</option>
+                            <option value="orphan">Orphan (both parents deceased)</option>
+                            <option value="single_parent">Single parent family</option>
+                            <option value="both_parents">Both parents alive</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="familyIncome">Family Monthly Income (KSH) *</label>
+                        <input type="number" id="familyIncome" name="familyIncome" required placeholder="Enter monthly family income in KSH" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="receivedBursary">Have you ever received a bursary before? *</label>
+                        <select id="receivedBursary" name="receivedBursary" required>
+                            <option value="">Select an option</option>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                        
+                        <div id="bursaryDetails" class="conditional-field hidden">
+                            <div style="margin-bottom: 15px;">
+                                <label for="bursaryTimes">How many times have you received a bursary?</label>
+                                <input type="number" id="bursaryTimes" name="bursaryTimes" placeholder="Number of times" min="1">
+                            </div>
+                            <div>
+                                <label for="bursaryAmount">Total amount received (KES):</label>
+                                <input type="number" id="bursaryAmount" name="bursaryAmount" placeholder="Total amount in KES" min="0">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn"> Check Eligibility</button>
+                </form>
+                
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Processing your application...</p>
+                </div>
+                
+                <div class="result-container" id="resultContainer">
+                    <div class="success-message">
+                        ✅ Form submitted successfully! Please wait for feedback.
+                    </div>
+                    
+                    <div class="eligibility-result">
+                        <div class="percentage" id="eligibilityPercentage">0%</div>
+                        <div class="eligibility-text" id="eligibilityText">Your eligibility status</div>
+                        <div class="recommendation" id="recommendation">Recommendation will appear here</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            // Form elements
+            const form = document.getElementById('eligibilityForm');
+            const hasDisabilitySelect = document.getElementById('hasDisability');
+            const disabilityTypeDiv = document.getElementById('disabilityType');
+            const receivedBursarySelect = document.getElementById('receivedBursary');
+            const bursaryDetailsDiv = document.getElementById('bursaryDetails');
+            const loading = document.getElementById('loading');
+            const resultContainer = document.getElementById('resultContainer');
+    
+            // Show/hide conditional fields
+            hasDisabilitySelect.addEventListener('change', function() {
+                if (this.value === 'yes') {
+                    disabilityTypeDiv.classList.remove('hidden');
+                    document.getElementById('disabilityDetails').required = true;
+                } else {
+                    disabilityTypeDiv.classList.add('hidden');
+                    document.getElementById('disabilityDetails').required = false;
+                }
+            });
+    
+            receivedBursarySelect.addEventListener('change', function() {
+                if (this.value === 'yes') {
+                    bursaryDetailsDiv.classList.remove('hidden');
+                    document.getElementById('bursaryTimes').required = true;
+                    document.getElementById('bursaryAmount').required = true;
+                } else {
+                    bursaryDetailsDiv.classList.add('hidden');
+                    document.getElementById('bursaryTimes').required = false;
+                    document.getElementById('bursaryAmount').required = false;
+                }
+            });
+    
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show loading
+                loading.style.display = 'block';
+                resultContainer.style.display = 'none';
+                
+                // Get form data
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData);
+                
+                // Calculate eligibility after a short delay (simulate processing)
+                setTimeout(() => {
+                    const eligibility = calculateEligibility(data);
+                    displayResults(eligibility);
+                    
+                    // Hide loading and show results
+                    loading.style.display = 'none';
+                    resultContainer.style.display = 'block';
+                    
+                    // Scroll to results
+                    resultContainer.scrollIntoView({ behavior: 'smooth' });
+                }, 2000);
+            });
+    
+            function calculateEligibility(data) {
+                let percentage = 0;
+                let reasons = [];
+                
+                // Check disability status (highest priority - 98%)
+                if (data.hasDisability === 'yes') {
+                    percentage = 98;
+                    reasons.push('You have a disability');
+                    return {
+                        percentage: percentage,
+                        status: 'Highly Eligible',
+                        reasons: reasons,
+                        recommendation: 'You are highly eligible for the bursary. We strongly recommend you proceed with your application.'
+                    };
+                }
+                
+                // Check family status
+                if (data.familyStatus === 'orphan') {
+                    percentage = 95;
+                    reasons.push('You are an orphan');
+                    return {
+                        percentage: percentage,
+                        status: 'Highly Eligible',
+                        reasons: reasons,
+                        recommendation: 'You are highly eligible for the bursary. We strongly recommend you proceed with your application.'
+                    };
+                }
+                
+                if (data.familyStatus === 'single_parent') {
+                    percentage = 83;
+                    reasons.push('You are from a single parent family');
+                } else if (data.familyStatus === 'both_parents') {
+                    const income = parseInt(data.familyIncome);
+                    if (income >= 0 && income <= 20000) {
+                        percentage = 70;
+                        reasons.push('Your family income is within the eligible range (0-20,000 KES)');
+                    } else {
+                        percentage = 40;
+                        reasons.push('Your family income is above the preferred range');
+                    }
+                }
+                
+                // Check previous bursary receipt (reduces eligibility)
+                if (data.receivedBursary === 'yes') {
+                    percentage = 55;
+                    reasons = ['You have previously received a bursary'];
+                }
+                
+                // Determine status and recommendation
+                let status, recommendation;
+                if (percentage >= 90) {
+                    status = 'Highly Eligible';
+                    recommendation = 'You are highly eligible for the bursary. We strongly recommend you proceed with your application.';
+                } else if (percentage >= 70) {
+                    status = 'Eligible';
+                    recommendation = 'You are eligible for the bursary. Please proceed with your application.';
+                } else if (percentage >= 50) {
+                    status = 'Moderately Eligible';
+                    recommendation = 'You have moderate eligibility. You may apply, but consider strengthening your application with additional documentation.';
+                } else {
+                    status = 'Low Eligibility';
+                    recommendation = 'Your eligibility is low. You may still apply, but we recommend exploring other funding options as well.';
+                }
+                
+                return {
+                    percentage: percentage,
+                    status: status,
+                    reasons: reasons,
+                    recommendation: recommendation
+                };
+            }
+    
+            function displayResults(eligibility) {
+                document.getElementById('eligibilityPercentage').textContent = eligibility.percentage + '%';
+                document.getElementById('eligibilityText').textContent = eligibility.status;
+                document.getElementById('recommendation').textContent = eligibility.recommendation;
+                
+                // Change colors based on eligibility
+                const resultDiv = document.querySelector('.eligibility-result');
+                const percentageDiv = document.getElementById('eligibilityPercentage');
+                
+                if (eligibility.percentage >= 90) {
+                    resultDiv.style.background = 'linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%)';
+                    resultDiv.style.borderColor = '#28a745';
+                    percentageDiv.style.color = '#28a745';
+                } else if (eligibility.percentage >= 70) {
+                    resultDiv.style.background = 'linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%)';
+                    resultDiv.style.borderColor = '#17a2b8';
+                    percentageDiv.style.color = '#17a2b8';
+                } else if (eligibility.percentage >= 50) {
+                    resultDiv.style.background = 'linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%)';
+                    resultDiv.style.borderColor = '#ffc107';
+                    percentageDiv.style.color = '#e67e22';
+                } else {
+                    resultDiv.style.background = 'linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%)';
+                    resultDiv.style.borderColor = '#dc3545';
+                    percentageDiv.style.color = '#dc3545';
+                }
+            }
+        </script>
+    
+</head>
+<body>
+    
+</html>
